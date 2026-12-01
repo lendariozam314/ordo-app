@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d4ed8"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Ordo</title>
+<style>
+:root{--b:#1d4ed8;--g:#15803d;--r:#b91c1c;--t:#0f172a;--m:#64748b;--bg:#eef2f7;--c:#fff;--l:#dbe3ee}
+@media(prefers-color-scheme:dark){:root{--b:#60a5fa;--g:#4ade80;--r:#f87171;--t:#e2e8f0;--m:#94a3b8;--bg:#0b1220;--c:#16213a;--l:#2a3a5c}}
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:var(--bg);color:var(--t);padding-bottom:90px}
+#v,header{max-width:720px;margin:auto;padding:12px}
+header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg);z-index:5;padding-top:calc(12px + env(safe-area-inset-top))}
+h1{font-size:24px;letter-spacing:-.5px;color:var(--b)}h2{font-size:20px}h3{margin:10px 0 4px}
+.c{background:var(--c);border-radius:14px;padding:12px;margin:8px 0;display:block;border:1px solid var(--l)}
+.row{display:flex;gap:10px;align-items:center;border-left:5px solid var(--b)}.row.R{border-left-color:var(--g)}.gr{flex:1}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.hd button{font-size:22px;border:0;background:none;color:var(--t);padding:4px 14px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal em{font-size:12px;color:var(--m);font-style:normal}
+.d{border:0;background:none;color:inherit;padding:10px 0;border-radius:10px;position:relative;font-size:15px}.d.sel{background:var(--b);color:var(--bg)}
+.dt{position:absolute;left:50%;bottom:3px;width:6px;height:6px;margin-left:-3px;border-radius:50%}.dt.b{background:var(--b)}.dt.g{background:var(--g)}.d.sel .dt{background:var(--bg)}
+.tg{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}.tg.g{background:#dcfce7;color:#166534}.tg.r{background:#fee2e2;color:#991b1b}
+.bt{background:var(--b);color:var(--bg);border:0;border-radius:12px;padding:13px;font-weight:700;font-size:15px;width:100%;margin:6px 0}.bt.r{background:var(--r);color:#fff}.bt.s{background:var(--l);color:var(--t)}.bt.m{width:auto;padding:8px 14px;display:inline-block}
+input,select{width:100%;padding:11px;border:1px solid var(--l);border-radius:10px;background:var(--c);color:var(--t);margin:4px 0;font-size:16px}input[type=checkbox]{width:auto;margin-right:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--c);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--l);z-index:5}
+nav b{padding:8px 22px;color:var(--m);font-size:14px}nav b.on{color:var(--b)}
+.fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:var(--b);color:var(--bg);font-size:30px;border:0;z-index:6;box-shadow:0 4px 14px #0004}
+#mo{display:none;position:fixed;inset:0;background:#0009;z-index:20;align-items:flex-end;justify-content:center}#mo.on{display:flex}
+.sh{background:var(--bg);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px}
+@media(min-width:768px){#mo{align-items:center}.sh{border-radius:20px}}
+.sl{font-size:26px;font-weight:800}.sl.g{color:var(--g)}.sl.r{color:var(--r)}.sl small{font-size:13px;font-weight:500;color:var(--m)}
+.ch{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.ch button{border:0;border-radius:99px;padding:7px 14px;background:var(--l);color:var(--t)}.ch .on{background:var(--b);color:var(--bg)}
+.mu{color:var(--m)}small{font-size:12px}.bar{display:flex;gap:8px;align-items:center}.bar .bt{width:auto;white-space:nowrap}
+.bars{display:flex;gap:6px;height:100px}.bars span{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}.bars i{width:100%;background:var(--b);border-radius:6px 6px 0 0;display:block}
+.k{display:flex;justify-content:space-between;gap:8px}.k div{flex:1}.k b{font-size:18px;display:block}
+#tt{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;z-index:30;display:none;max-width:90%}
+</style></head><body>
+<header><h1>Ordo</h1><button class="bt s m" onclick="A.cfg()">⚙ Ajustes</button></header>
+<div id="v"></div><button class="fab" id="fab" onclick="A.sch(A.v=='sd'?A.sid:'')">+</button>
+<nav><b data-v="ag" onclick="A.v='ag';A.r()">Agenda</b><b data-v="al" onclick="A.v='al';A.r()">Alunos</b><b data-v="fi" onclick="A.v='fi';A.r()">Financeiro</b></nav>
+<div id="mo" onclick="if(event.target==this)A.cl()"></div><div id="tt"></div>
+<script>
+const $=s=>document.querySelector(s),p=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()),fd=s=>s.slice(8)+'/'+s.slice(5,7),R=c=>'R$ '+(c/100).toFixed(2).replace('.',','),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),pc=v=>Math.round(parseFloat(String(v).replace(',','.'))*100)||0,
+H=m=>{const a=Math.abs(m),h=a/60|0,n=a%60;return(m<0?'−':'')+(h?h+'h'+(n?n:''):n?n+'min':'0h')},
+MS='Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(' '),
+DU=v=>[1,2,3,4,5,6,7,8,9,10].map(i=>i*30).map(m=>`<option value=${m} ${m==v?'selected':''}>${H(m)}</option>`).join('');
+const A={
+d:JSON.parse(localStorage.getItem('ordo_v2')||'null')||{v:2,name:'',st:[],ls:[],ps:[],bk:Date.now()},
+v:'ag',sel:ymd(new Date()),mo:new Date(),fm:new Date(),sid:null,tb:'ab',fl:'all',q:'',pcs:null,
+save(){localStorage.setItem('ordo_v2',JSON.stringify(this.d))},
+id:()=>Math.random().toString(36).slice(2,9),
+st(i){return this.d.st.find(s=>s.id==i)||{name:'?',rate:1,resp:'',phone:''}},
+val:l=>Math.round(l.rate*l.dur/60),
+op(l){return Math.max(0,this.val(l)-(l.paid||0))},
+ls(sid){return this.d.ls.filter(l=>l.sid==sid).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))},
+pays(sid){return this.d.ps.filter(x=>x.sid==sid)},
+saldo(sid){return this.pays(sid).reduce((s,x)=>s+x.val,0)-this.ls(sid).filter(l=>l.s=='R').reduce((s,l)=>s+this.val(l),0)},
+cred(sid){return this.pays(sid).reduce((s,x)=>s+x.val,0)-this.ls(sid).reduce((s,l)=>s+(l.paid||0),0)},
+dev(sid){return this.ls(sid).filter(l=>l.s=='R'&&this.op(l)>0)},
+t(m){const e=$('#tt');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2600)},
+m(h){$('#mo').innerHTML='<div class="sh">'+h+'</div>';$('#mo').className='on'},cl(){$('#mo').className=''},
+r(){$('#v').innerHTML=this[this.v+'V']();document.querySelectorAll('nav b').forEach(b=>b.className=(b.dataset.v==this.v||(this.v=='sd'&&b.dataset.v=='al'))?'on':'');$('#fab').style.display=this.v=='fi'?'none':'block'},
+cm(n){this.mo=new Date(this.mo.getFullYear(),this.mo.getMonth()+n,1);this.r()},fc(n){this.fm=new Date(this.fm.getFullYear(),this.fm.getMonth()+n,1);this.r()},
+/* AGENDA */
+agV(){const y=this.mo.getFullYear(),m=this.mo.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();let g='';
+for(let i=0;i<f;i++)g+='<i></i>';
+for(let d=1;d<=n;d++){const s=y+'-'+p(m+1)+'-'+p(d),L=this.d.ls.filter(l=>l.date==s),k=L.some(l=>l.s=='A')?'b':L.length?'g':'';g+=`<button class="d ${s==this.sel?'sel':''}" onclick="A.sel='${s}';A.r()">${d}<span class="dt ${k}"></span></button>`}
+const day=this.d.ls.filter(l=>l.date==this.sel).sort((a,b)=>a.time.localeCompare(b.time));
+return `<div class=c><div class=hd><button onclick="A.cm(-1)">‹</button><b>${MS[m]} ${y}</b><button onclick="A.cm(1)">›</button></div><div class=cal>${[...'DSTQQSS'].map(x=>'<em>'+x+'</em>').join('')}${g}</div></div><h3>${fd(this.sel)}</h3>`+
+(day.map(l=>{const pd=l.paid>0&&this.op(l)==0;return `<div class="c row ${l.s}" onclick="A.lm('${l.id}')"><b>${l.time}</b><span>${H(l.dur)}</span><span class=gr>${E(this.st(l.sid).name)}</span>${pd?`<span class="tg g">${l.s=='A'?'PRÉ-PAGA':'PAGA'}</span>`:l.s=='R'?'<span class="tg r">EM ABERTO</span>':''}</div>`}).join('')||'<p class=mu>Sem aulas neste dia. Toque em + para agendar.</p>')},
+lm(id){const l=this.d.ls.find(x=>x.id==id);this.m(`<h3>${E(this.st(l.sid).name)} · ${fd(l.date)} ${l.time}</h3>${l.obs?'<p class=mu>'+E(l.obs)+'</p>':''}<button class=bt onclick="A.sts('${id}','${l.s=='A'?'R':'A'}')">${l.s=='A'?'Confirmar aula realizada':'Voltar para agendada'}</button>${this.op(l)>0?`<button class=bt onclick="A.pm('${l.sid}',['${id}'])">Receber</button>`:''}<button class="bt s" onclick="A.ef('${id}')">Transferir ou editar</button><button class="bt r" onclick="A.del('${id}')">Cancelar aula (apaga)</button>`)},
+sts(id,s){this.d.ls.find(x=>x.id==id).s=s;this.save();this.cl();this.r()},
+ef(id){const l=this.d.ls.find(x=>x.id==id);this.m(`<h3>Transferir ou editar</h3><input id=ed type=date value=${l.date}><input id=et type=time value=${l.time}><select id=eu>${DU(l.dur)}</select><input id=eo placeholder=Observação value="${E(l.obs)}"><button class=bt onclick="A.ed('${id}')">Salvar</button>`)},
+ed(id){const l=this.d.ls.find(x=>x.id==id);l.date=$('#ed').value||l.date;l.time=$('#et').value||l.time;l.dur=+$('#eu').value;l.obs=$('#eo').value;l.paid=Math.min(l.paid||0,this.val(l));this.save();this.sel=l.date;this.mo=new Date(l.date+'T12:00');this.cl();this.r()},
+del(id){const l=this.d.ls.find(x=>x.id==id);if(!confirm(l.s=='R'?'Esta aula já foi realizada. Apagar mesmo?':'Cancelar e apagar esta aula?'))return;this.d.ls=this.d.ls.filter(x=>x.id!=id);this.save();this.cl();this.r()},
+sch(sid){const S=this.d.st.filter(s=>!s.arch);if(!S.length)return this.t('Cadastre um aluno primeiro');this.m(`<h3>Agendar aula</h3><select id=as>${S.map(s=>`<option value=${s.id} ${s.id==sid?'selected':''}>${E(s.name)}</option>`).join('')}</select><input id=ad type=date value=${this.sel}><input id=at type=time value=18:00><select id=au>${DU(60)}</select><label><input id=ar type=checkbox>Repetir toda semana até o fim do mês</label><button class=bt onclick="A.sok()">Agendar</button>`)},
+sok(){const s=this.st($('#as').value),dd=$('#ad').value;if(!dd)return;let d=new Date(dd+'T12:00'),n=0;const mm=d.getMonth();do{this.d.ls.push({id:this.id(),sid:s.id,date:ymd(d),time:$('#at').value||'18:00',dur:+$('#au').value,s:'A',obs:'',rate:s.rate,paid:0});n++;d.setDate(d.getDate()+7)}while($('#ar').checked&&d.getMonth()==mm);this.save();this.cl();this.sel=dd;this.mo=new Date(dd+'T12:00');this.r();this.t(n+' aula(s) agendada(s)')},
+/* ALUNOS */
+alV(){const info=s=>{const sd=this.saldo(s.id);return{s,sd,m:Math.round(sd/s.rate*60),o:this.dev(s.id)}};
+const X=this.d.st.filter(s=>!s.arch&&s.name.toLowerCase().includes(this.q.toLowerCase())).map(info).filter(x=>this.fl=='all'||(this.fl=='dev'?x.sd<0:x.sd>=0));
+return `<div class=bar><input placeholder="Buscar aluno" value="${E(this.q)}" onchange="A.q=this.value;A.r()"><button class=bt onclick="A.sf()">+ Aluno</button></div><div class=ch>${[['all','Todos'],['dev','Devendo'],['ok','Em dia']].map(([k,t])=>`<button class="${this.fl==k?'on':''}" onclick="A.fl='${k}';A.r()">${t}</button>`).join('')}</div>`+
+(X.map(x=>`<div class=c onclick="A.sid='${x.s.id}';A.tb='ab';A.v='sd';A.r()"><b>${E(x.s.name)}</b> <span class=mu>· ${R(x.s.rate)}/h</span><div class="sl ${x.sd<0?'r':x.sd>0?'g':''}">${x.m>0?'+':''}${H(x.m)} <small>≈ ${R(Math.abs(x.sd))}${x.sd<0?' a receber':x.sd>0?' adiantado':''}</small></div>${x.o.length?'<small class=mu>Aula mais antiga em aberto há '+Math.floor((Date.now()-new Date(x.o[0].date+'T12:00'))/864e5)+' dias</small>':''}</div>`).join('')||'<p class=mu>Nenhum aluno por aqui.</p>')},
+sf(id){const s=id?this.st(id):{name:'',resp:'',phone:'',rate:0};this.m(`<h3>${id?'Editar':'Novo'} aluno</h3><input id=sn placeholder=Nome value="${E(s.name)}"><input id=sr placeholder=Responsável value="${E(s.resp)}"><input id=sp placeholder=Telefone value="${E(s.phone)}"><input id=sv placeholder="Valor da hora (R$)" inputmode=decimal value="${s.rate?s.rate/100:''}"><button class=bt onclick="A.ss('${id||''}')">Salvar</button>${id?`<button class="bt s" onclick="A.arq('${id}')">${s.arch?'Reativar':'Arquivar'} aluno</button>`:''}`)},
+ss(id){const n=$('#sn').value.trim(),r=pc($('#sv').value);if(!n||!r)return this.t('Informe o nome e o valor da hora');const o={name:n,resp:$('#sr').value,phone:$('#sp').value,rate:r};if(id)Object.assign(this.st(id),o);else this.d.st.push({id:this.id(),...o});this.save();this.cl();this.r()},
+arq(id){const s=this.st(id);s.arch=!s.arch;this.save();this.cl();if(s.arch)this.v='al';this.r()},
+sdV(){const s=this.st(this.sid),sd=this.saldo(s.id),m=Math.round(sd/s.rate*60),L=this.ls(s.id),tb=this.tb,fut=L.filter(l=>l.s=='A'),pv=sd-fut.reduce((a,l)=>a+this.val(l),0);let b='';
+if(tb=='ab'){const o=this.dev(s.id);b=o.map(l=>`<div class="c row R" onclick="A.lm('${l.id}')"><span>${fd(l.date)} ${l.time}</span><span class=gr>${H(l.dur)}</span><b>${R(this.op(l))}</b></div>`).join('')+(o.length?`<p><b>Total em aberto: ${R(o.reduce((a,l)=>a+this.op(l),0))}</b></p>`:'<p class=mu>Nada em aberto.</p>')}
+if(tb=='pg')b=this.pays(s.id).slice().reverse().map(x=>`<div class=c><b>${fd(x.date)} · ${R(x.val)}</b><br><small>Quitou: ${L.filter(l=>l.pid==x.id).map(l=>fd(l.date)).join(', ')||'—'}</small><br><button class="bt s m" onclick="A.es('${x.id}')">Estornar</button></div>`).join('')||'<p class=mu>Nenhum pagamento ainda.</p>';
+if(tb=='ag')b=fut.map(l=>`<div class="c row" onclick="A.lm('${l.id}')"><span>${fd(l.date)} ${l.time}</span><span class=gr>${H(l.dur)}</span>${l.paid>0&&this.op(l)==0?'<span class="tg g">PRÉ-PAGA</span>':''}</div>`).join('')||'<p class=mu>Sem aulas agendadas.</p>';
+if(tb=='ex'){let z=0;const ev=[...L.filter(l=>l.s=='R').map(l=>({d:l.date,t:'Aula '+H(l.dur),v:-this.val(l)})),...this.pays(s.id).map(x=>({d:x.date,t:'Pagamento',v:x.val}))].sort((a,c)=>a.d.localeCompare(c.d)).map(e=>(z+=e.v,{...e,z}));b=ev.reverse().map(e=>`<div class="c k"><span>${fd(e.d)} ${e.t}</span><span style=color:var(--${e.v<0?'r':'g'})>${R(e.v)}</span><b style=font-size:14px>${R(e.z)}</b></div>`).join('')||'<p class=mu>Sem movimentações.</p>'}
+return `<div class=c><button class="bt s m" onclick="A.v='al';A.r()">‹ Alunos</button> <button class="bt s m" onclick="A.sf('${s.id}')">Editar</button><h2>${E(s.name)}</h2><small class=mu>${R(s.rate)}/h</small><div class="sl ${sd<0?'r':sd>0?'g':''}">${m>0?'+':''}${H(m)} <small>≈ ${R(Math.abs(sd))}</small></div>${fut.length?`<small class=mu>Com as ${fut.length} agendadas: ${pv>=0?'+':''}${H(Math.round(pv/s.rate*60))}</small>`:''}<button class=bt onclick="A.pm('${s.id}')">Registrar pagamento</button></div><div class=ch>${[['ab','Em aberto'],['pg','Pagas'],['ag','Agendadas'],['ex','Extrato']].map(([k,t])=>`<button class="${tb==k?'on':''}" onclick="A.tb='${k}';A.r()">${t}</button>`).join('')}</div>${b}`},
+es(id){if(!confirm('Estornar este pagamento? As aulas voltam a ficar em aberto.'))return;this.d.ps=this.d.ps.filter(x=>x.id!=id);this.d.ls.forEach(l=>{if(l.pid==id){l.paid=0;l.pid=null}});this.save();this.r()},
+/* PAGAMENTO: sempre aulas inteiras */
+pm(sid,pre){this.pcs=sid;const L=this.ls(sid).filter(l=>this.op(l)>0);this.m(`<h3>Registrar pagamento</h3><p class=mu>Crédito disponível: ${R(this.cred(sid))}</p><input id=rv placeholder="Valor recebido (R$) — opcional" inputmode=decimal oninput="A.auto()"><div id=pl>${L.map(l=>`<label class=c><input type=checkbox value="${l.id}" data-o="${this.op(l)}" ${pre&&pre.includes(l.id)?'checked':''} onchange="A.tot()">${fd(l.date)} ${l.time} · ${H(l.dur)} · ${l.s=='A'?'(agendada) ':''}${R(this.op(l))}</label>`).join('')||'<p class=mu>Nenhuma aula em aberto.</p>'}</div><div id=pt></div><button class=bt onclick="A.pok()">Confirmar pagamento</button>`);this.tot()},
+sel_(){return[...document.querySelectorAll('#pl input:checked')]},
+tot(){const T=this.sel_().reduce((s,x)=>s+ +x.dataset.o,0),cr=this.cred(this.pcs),cash=Math.max(0,T-cr),rv=pc($('#rv').value);$('#pt').innerHTML=`<p>Selecionado: <b>${R(T)}</b> · crédito usado: ${R(Math.min(T,cr))}<br><b>A receber: ${R(cash)}</b></p>`+(rv?(rv==cash?'<p style=color:var(--g)>✓ Confere com o valor recebido</p>':`<p style=color:var(--r)>Não confere: você recebeu ${R(rv)} e a seleção pede ${R(cash)}</p>`):'')},
+auto(){const b=pc($('#rv').value)+this.cred(this.pcs);let s=0,go=1;document.querySelectorAll('#pl input').forEach(x=>{const o=+x.dataset.o;if(go&&s+o<=b){s+=o;x.checked=true}else{go=0;x.checked=false}});this.tot()},
+pok(){const c=this.sel_();if(!c.length)return this.t('Selecione ao menos uma aula');const T=c.reduce((s,x)=>s+ +x.dataset.o,0),pid=this.id();this.d.ps.push({id:pid,sid:this.pcs,date:ymd(new Date()),val:Math.max(0,T-this.cred(this.pcs))});c.forEach(x=>{const l=this.d.ls.find(y=>y.id==x.value);l.paid=this.val(l);l.pid=pid});this.save();this.cl();this.r();this.t('Pagamento registrado')},
+/* FINANCEIRO */
+fiV(){const y=this.fm.getFullYear(),m=this.fm.getMonth(),k=y+'-'+p(m+1),I=q=>this.d.ps.filter(x=>x.date.startsWith(q)).reduce((s,x)=>s+x.val,0),rl=this.d.ls.filter(l=>l.s=='R'&&l.date.startsWith(k)),
+B=[5,4,3,2,1,0].map(i=>{const d=new Date(y,m-i,1);return[MS[d.getMonth()].slice(0,3),I(d.getFullYear()+'-'+p(d.getMonth()+1))]}),mx=Math.max(1,...B.map(b=>b[1])),
+dv=this.d.st.map(s=>({s,o:this.dev(s.id)})).filter(x=>x.o.length).sort((a,b)=>a.o[0].date.localeCompare(b.o[0].date)),tt=dv.reduce((s,x)=>s+x.o.reduce((z,l)=>z+this.op(l),0),0),pl=this.d.ps.filter(x=>x.date.startsWith(k)).reverse();
+return `<div class=c><b>A receber</b><div class="sl ${tt?'r':''}">${R(tt)}</div>${dv.map(x=>`<div class="k" style="padding:6px 0;border-top:1px solid var(--l)" onclick="A.sid='${x.s.id}';A.tb='ab';A.v='sd';A.r()"><span>${E(x.s.name)}<br><small class=mu>desde ${fd(x.o[0].date)} · ${x.o.length} aula(s)</small></span><b style=color:var(--r)>${R(x.o.reduce((z,l)=>z+this.op(l),0))}</b></div>`).join('')||'<p class=mu>Ninguém está devendo.</p>'}</div>
+<div class=c><div class=hd><button onclick="A.fc(-1)">‹</button><b>${MS[m]} ${y}</b><button onclick="A.fc(1)">›</button></div><div class=k><div><small class=mu>Entrou</small><b>${R(I(k))}</b></div><div><small class=mu>Ganhou</small><b>${R(rl.reduce((s,l)=>s+this.val(l),0))}</b></div><div><small class=mu>Horas dadas</small><b>${H(rl.reduce((s,l)=>s+l.dur,0))}</b></div></div></div>
+<div class=c><small class=mu>Entradas dos últimos 6 meses</small><div class=bars>${B.map(b=>`<span><i style="height:${Math.round(b[1]/mx*70)}px"></i><small>${b[0]}</small></span>`).join('')}</div></div>
+<h3>Pagamentos do mês</h3>${pl.map(x=>`<div class=c><b>${fd(x.date)} · ${E(this.st(x.sid).name)} · ${R(x.val)}</b><br><small class=mu>Quitou: ${this.d.ls.filter(l=>l.pid==x.id).map(l=>fd(l.date)).join(', ')||'—'}</small></div>`).join('')||'<p class=mu>Sem pagamentos neste mês.</p>'}`},
+/* AJUSTES E BACKUP */
+cfg(){this.m(`<h3>Ajustes</h3><input id=pn placeholder="Seu nome (usado nos relatórios)" value="${E(this.d.name)}" onchange="A.d.name=this.value;A.save()"><button class=bt onclick="A.ex()">Exportar backup</button><button class="bt s" onclick="$('#fi').click()">Importar backup</button><input id=fi type=file accept=".json" hidden onchange="A.im(this.files[0])"><p class=mu><small>Último backup: ${new Date(this.d.bk).toLocaleDateString('pt-BR')}. Exporte com frequência: limpar os dados do site apaga tudo.</small></p>`)},
+async ex(){const n='backup_ordo_'+ymd(new Date())+'.json',f=new File([JSON.stringify(this.d)],n,{type:'application/json'});this.d.bk=Date.now();this.save();if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){}}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click()},
+im(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.st||!j.ls||!j.ps)throw 0;if(!confirm('Isso substitui todos os dados atuais. Continuar?'))return;this.d=j;this.save();location.reload()}catch(e){this.t('Arquivo de backup inválido')}};r.readAsText(f)}
+};
+A.r();
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+if(Date.now()-A.d.bk>6048e5&&A.d.ls.length)A.t('Faz mais de 7 dias sem backup. Abra Ajustes e exporte.');
+</script></body></html>
